@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MOKO — Coffee &amp; Bakery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="MOKO Coffee & Bakery">
+        <svg class="brand-mark" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+          <rect width="44" height="44" rx="14" fill="#16241C"/>
+          <circle cx="22" cy="22" r="15.5" stroke="#D8A855" stroke-width="1.1" stroke-opacity="0.75"/>
+          <path d="M14.5 29.5c0-7.5 5-13.5 14.5-15-0.8 9.2-6 15.8-14.5 15Z" fill="#D96831"/>
+          <path d="M14.5 29.5c4.2-4.6 9-9.4 14.5-15" stroke="#FBF7F0" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">MOKO</span>
+          <span class="brand-sub">Coffee &amp; Bakery</span>
+        </span>
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
+        <a href="#menu">Меню</a>
+        <a href="#about">О нас</a>
+        <a href="#loyalty">Карта гостя</a>
+        <a href="#delivery">Доставка</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="header-actions">
+        <button class="cart-trigger" id="cartOpenBtn" type="button" aria-label="Открыть корзину">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 11.5a2 2 0 0 1-2 1.8H9a2 2 0 0 1-2-1.8L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+        <a class="btn btn-primary btn-sm" href="#booking">Забронировать</a>
+        <button class="burger-btn" id="burgerBtn" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mainNav"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Спешелти кофейня · ул. Ленина 55</p>
+          <h1 class="hero-title">Тихое утро, <em>тёплая обжарка</em> и слоёная выпечка</h1>
+          <p class="hero-lead">Готовим кофе на свежей арабике, вручную взбиваем церемониальную матчу и каждое утро печём круассаны на фермерском масле 82,5%.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#menu">Смотреть меню</a>
+            <a class="btn btn-outline" href="#booking">Забронировать столик</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric"><strong id="heroRatingValue">4.8</strong><span>средняя оценка гостей</span></div>
+            <div class="metric"><strong>10</strong><span>авторских и базовых позиций</span></div>
+            <div class="metric"><strong>08–21</strong><span>открыты ежедневно</span></div>
+          </div>
+        </div>
+        <div class="hero-visual reveal">
+          <div class="hero-frame">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=85" alt="Авторский кофе MOKO">
+          </div>
+          <div class="hero-float-card">
+            <span class="float-label">Выбор шефа</span>
+            <strong>Фирменный MOKO</strong>
+            <p>Двойной эспрессо, солёная карамель и бархатные сливки</p>
+            <div class="float-bottom">
+              <span class="price-serif">290 сом</span>
+              <button class="text-link" type="button" data-quick-open="4">Дегустация →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>100% Арабика свежей обжарки</span><i>◆</i><span>Выпечка с 08:00</span><i>◆</i><span>Церемониальная матча</span><i>◆</i><span>Бесплатный помол зёрен</span><i>◆</i><span>6-й напиток в подарок</span><i>◆</i>
+        <span>100% Арабика свежей обжарки</span><i>◆</i><span>Выпечка с 08:00</span><i>◆</i><span>Церемониальная матча</span><i>◆</i><span>Бесплатный помол зёрен</span><i>◆</i><span>6-й напиток в подарок</span><i>◆</i>
+      </div>
+    </div>
+
+    <section class="section pillars">
+      <div class="container pillars-grid">
+        <article class="pillar-card reveal">
+          <span class="icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 21c5-3.2 8-8 8-13-4.5.4-8.4 2.7-10.6 6.4M12 21c-5-3.2-8-8-8-13 4.5.4 8.4 2.7 10.6 6.4M12 21V9"/></svg></span>
+          <h3>Отборные лоты</h3>
+          <p>Светло-средняя обжарка зерна из Эфиопии, Колумбии и Бразилии.</p>
+        </article>
+        <article class="pillar-card reveal">
+          <span class="icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M17 8h1.5a3 3 0 0 1 0 6H17M4 8h13v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8ZM8 3v2M12 3v2"/></svg></span>
+          <h3>Баланс в чашке</h3>
+          <p>Точная закладка и температура молока 60°C для естественной сладости.</p>
+        </article>
+        <article class="pillar-card reveal">
+          <span class="icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 17c1.5-6 6-10 13-11-1 7-5 11.5-11 13l-2-2ZM9 13l3 3"/></svg></span>
+          <h3>Утренняя пекарня</h3>
+          <p>Тесто на холодном масле расстаивается 24 часа к самому открытию.</p>
+        </article>
+        <article class="pillar-card reveal">
+          <span class="icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <h3>Спокойный ритм</h3>
+          <p>Тёплый свет, тихий джаз и розетки у каждого стола для работы и встреч.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section menu-section" id="menu">
+      <div class="container">
+        <div class="section-header reveal">
+          <div><p class="eyebrow">Карта вкусов</p><h2>Напитки, десерты и зёрна</h2></div>
+          <p class="section-desc">Нажмите на позицию, чтобы открыть дегустационную карточку со вкусовым профилем и составом.</p>
+        </div>
+        <div class="filter-bar reveal" id="filterBar" role="tablist" aria-label="Фильтр меню">
+          <button class="filter-pill is-active" type="button" data-category="Все" role="tab" aria-selected="true">Все (10)</button>
+          <button class="filter-pill" type="button" data-category="Напитки" role="tab" aria-selected="false">Напитки (5)</button>
+          <button class="filter-pill" type="button" data-category="Десерты" role="tab" aria-selected="false">Десерты (3)</button>
+          <button class="filter-pill" type="button" data-category="Зёрна" role="tab" aria-selected="false">Зёрна (2)</button>
+        </div>
+        <div class="menu-grid" id="menuGrid"></div>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about">
+      <div class="container split-grid">
+        <div class="about-visual reveal">
+          <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1000&q=85" alt="Интерьер кофейни MOKO">
+          <div class="about-caption"><span>С 2023 года</span><p>Небольшая кофейня для неспешных разговоров и чистого вкуса</p></div>
+        </div>
+        <div class="about-copy reveal">
+          <p class="eyebrow">Философия MOKO</p>
+          <h2>Место, куда хочется возвращаться без повода</h2>
+          <p class="body-lg">Фактурное дерево, матовый лен, аромат свежей выпечки и честный подход к зерну без визуального шума.</p>
+          <p>Каждый пакет зёрен «Эфиопия» и «Колумбия» мы бесплатно смолем под турку, воронку V60, френч-пресс или кофемашину.</p>
+          <ul class="editorial-list">
+            <li><span>01</span>Прямой отбор зерна и обжарка малыми партиями</li>
+            <li><span>02</span>Овсяное, миндальное и кокосовое молоко для любого напитка</li>
+            <li><span>03</span>Уютный зал на 28 мест с быстрым Wi-Fi и розетками</li>
+          </ul>
+          <a class="btn btn-dark" href="#contacts">Как нас найти</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section loyalty-section" id="loyalty">
+      <div class="container loyalty-grid">
+        <div class="loyalty-copy reveal">
+          <p class="eyebrow eyebrow-gold">Привилегия постоянных гостей</p>
+          <h2>Шестая чашка кофе — в подарок</h2>
+          <p>Нажмите на круглую ячейку, чтобы поставить золотую печать. Прогресс автоматически сохраняется в браузере.</p>
+          <div class="loyalty-controls">
+            <span class="loyalty-status" id="loyaltyStatus">Собрано 0 из 6 печатей</span>
+            <button class="btn btn-ghost-light btn-sm" id="loyaltyResetBtn" type="button">Сбросить</button>
+          </div>
+        </div>
+        <div class="loyalty-card reveal">
+          <div class="loyalty-card-top"><span class="card-brand">MOKO RESERVE</span><span class="card-note">Карта гостя</span></div>
+          <div class="stamp-grid" id="stampGrid" aria-label="Ячейки печатей"></div>
+          <div class="loyalty-card-bottom"><span>ул. Ленина 55</span><span class="card-gift" id="loyaltyGiftTag">Бесплатный напиток</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section delivery-section" id="delivery">
+      <div class="container">
+        <div class="section-header reveal"><div><p class="eyebrow">С собой и домой</p><h2>Доставка и предзаказ</h2></div></div>
+        <div class="info-cards">
+          <article class="info-card reveal"><span class="step-num">01</span><h3>Предзаказ к времени</h3><p>Соберите напитки и десерты в корзине — приготовим за 3–5 минут до вашего прихода.</p></article>
+          <article class="info-card reveal"><span class="step-num">02</span><h3>Бережная доставка</h3><p>Термостаканы с плотными крышками сохраняют температуру и нежную пенку.</p></article>
+          <article class="info-card reveal"><span class="step-num">03</span><h3>Свежесть в пачке</h3><p>Герметичные пакеты с клапаном и бесплатный помол под ваш способ заваривания.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section booking-section" id="booking">
+      <div class="container booking-panel reveal">
+        <div class="booking-copy">
+          <p class="eyebrow eyebrow-gold">Резерв столика</p>
+          <h2>Оставить заявку на визит</h2>
+          <p>Выберите дату, время и число гостей — мы подготовим уютный столик у окна или в рабочей зоне.</p>
+          <div class="booking-meta">
+            <div><strong>Адрес</strong><span>ул. Ленина 55</span></div>
+            <div><strong>Время работы</strong><span>08:00 — 21:00</span></div>
+            <div><strong>Телефон</strong><span>+996 (555) 555-555</span></div>
+          </div>
+        </div>
+        <form class="booking-form" id="bookingForm" novalidate>
+          <div class="field-row">
+            <label class="field"><span>Ваше имя</span><input type="text" id="bookName" placeholder="Например, Алина" required></label>
+            <label class="field"><span>Телефон</span><input type="tel" id="bookPhone" placeholder="+996 (555) 000-000" required></label>
+          </div>
+          <div class="field-row">
+            <label class="field"><span>Дата</span><input type="date" id="bookDate" required></label>
+            <label class="field"><span>Гостей</span>
+              <select id="bookGuests"><option value="1">1 гость</option><option value="2" selected>2 гостя</option><option value="3">3 гостя</option><option value="4">4 гостя</option><option value="5+">5 и более</option></select>
+            </label>
+          </div>
+          <div class="field">
+            <span>Удобное время</span>
+            <div class="time-pills" id="timePills" role="radiogroup" aria-label="Время">
+              <button class="time-pill" type="button" data-time="09:00">09:00</button>
+              <button class="time-pill" type="button" data-time="11:00">11:00</button>
+              <button class="time-pill is-active" type="button" data-time="13:00">13:00</button>
+              <button class="time-pill" type="button" data-time="15:00">15:00</button>
+              <button class="time-pill" type="button" data-time="17:00">17:00</button>
+              <button class="time-pill" type="button" data-time="19:00">19:00</button>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-full" type="submit">Подтвердить бронь</button>
+          <p class="form-note" id="bookingMessage" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section reviews-section" id="reviews">
+      <div class="container">
+        <div class="section-header reveal">
+          <div><p class="eyebrow">Впечатления гостей</p><h2>Что говорят о MOKO</h2></div>
+          <div class="rating-summary">
+            <strong id="avgRating">4.8</strong>
+            <div><span class="stars-row" id="avgStars" aria-hidden="true">★★★★★</span><span class="rating-count" id="reviewsCount">6 отзывов</span></div>
+          </div>
+        </div>
+        <div class="reviews-layout">
+          <div class="reviews-grid" id="reviewsGrid"></div>
+          <aside class="review-form-card reveal">
+            <h3>Поделитесь впечатлением</h3>
+            <p>Отзыв сразу появится в ленте и обновит средний рейтинг.</p>
+            <form class="review-form" id="reviewForm" novalidate>
+              <label class="field"><span>Ваше имя</span><input type="text" id="revName" placeholder="Ваше имя" required></label>
+              <label class="field"><span>Любимый напиток</span><input type="text" id="revDrink" placeholder="Латте и круассан"></label>
+              <label class="field"><span>Оценка</span>
+                <select id="revRating"><option value="5">5 — Отлично</option><option value="4">4 — Хорошо</option><option value="3">3 — Нормально</option></select>
+              </label>
+              <label class="field"><span>Отзыв</span><textarea id="revText" rows="3" placeholder="Пара слов об атмосфере и вкусе" required></textarea></label>
+              <button class="btn btn-dark btn-full" type="submit">Опубликовать отзыв</button>
+              <p class="form-note" id="reviewMessage" role="status" aria-live="polite"></p>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contacts-section" id="contacts">
+      <div class="container contacts-grid">
+        <div class="contacts-info reveal">
+          <p class="eyebrow">Всегда рады гостям</p>
+          <h2>Заходите на чашку кофе</h2>
+          <div class="contact-rows">
+            <div class="contact-row"><span>Адрес</span><strong>Улица Ленина 55</strong></div>
+            <div class="contact-row"><span>Телефон</span><a href="tel:+996555555555">+996 (555) 555-555</a></div>
+            <div class="contact-row"><span>Почта</span><a href="mailto:hello@moko.kg">hello@moko.kg</a></div>
+            <div class="contact-row"><span>Часы работы</span><strong>Ежедневно, 08:00–21:00</strong></div>
+          </div>
+          <div class="subscribe-box">
+            <h3>Письма о сезонных напитках</h3>
+            <form class="subscribe-form" id="subscribeForm" novalidate>
+              <input type="email" id="subscribeEmail" placeholder="Ваш e-mail" aria-label="Ваш e-mail" required>
+              <button class="btn btn-primary btn-sm" type="submit">Подписаться</button>
+            </form>
+            <p class="form-note" id="subscribeMessage" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="map-card reveal">
+          <svg class="map-svg" viewBox="0 0 600 400" role="img" aria-label="Схема: улица Ленина 55">
+            <rect width="600" height="400" fill="#EAE5D9"/>
+            <rect x="34" y="32" width="160" height="114" rx="14" fill="#DFD8C8"/>
+            <rect x="240" y="32" width="150" height="114" rx="14" fill="#D9E2D6"/>
+            <rect x="434" y="32" width="132" height="114" rx="14" fill="#DFD8C8"/>
+            <rect x="34" y="204" width="160" height="164" rx="14" fill="#D9E2D6"/>
+            <rect x="240" y="204" width="326" height="164" rx="14" fill="#DFD8C8"/>
+            <rect x="272" y="236" width="120" height="60" rx="10" fill="#CFCFBF"/>
+            <rect x="426" y="236" width="106" height="102" rx="10" fill="#CFCFBF"/>
+            <path d="M0 175 H600" stroke="#FBF7F0" stroke-width="26"/>
+            <path d="M0 175 H600" stroke="#D1C9B8" stroke-width="1" stroke-dasharray="10 10"/>
+            <path d="M216 0 V400" stroke="#FBF7F0" stroke-width="24"/>
+            <path d="M412 0 V198" stroke="#FBF7F0" stroke-width="18"/>
+            <text x="56" y="180" fill="#4E5851" font-family="Manrope, sans-serif" font-size="13" font-weight="600" letter-spacing="1.4">УЛ. ЛЕНИНА</text>
+            <text x="460" y="180" fill="#4E5851" font-family="Manrope, sans-serif" font-size="13" font-weight="600" letter-spacing="1.2">ДОМ 55</text>
+            <text x="206" y="310" fill="#6F7771" font-family="Manrope, sans-serif" font-size="11" font-weight="600" transform="rotate(-90 206 310)">ПАРКОВЫЙ ПЕР.</text>
+            <text x="280" y="92" fill="#4F6656" font-family="Manrope, sans-serif" font-size="12" font-weight="600">Сквер</text>
+            <circle cx="386" cy="175" r="34" fill="#D96831" fill-opacity="0.16"/>
+            <circle cx="386" cy="175" r="20" fill="#16241C"/>
+            <circle cx="386" cy="175" r="14" stroke="#D8A855" stroke-width="1.2" fill="none"/>
+            <path d="M380 180c0-5 3.3-9 9.6-10-0.6 6.1-4 10.5-9.6 10Z" fill="#D96831"/>
+            <rect x="308" y="118" width="156" height="34" rx="17" fill="#16241C"/>
+            <text x="386" y="139" text-anchor="middle" fill="#FBF7F0" font-family="Manrope, sans-serif" font-size="12" font-weight="600">MOKO · Ленина 55</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><div class="footer-brand">MOKO</div><p>Спешелти-кофейня со свежей обжаркой и домашней выпечкой.</p></div>
+      <div class="footer-links">
+        <a href="#menu">Меню</a><a href="#about">О нас</a><a href="#loyalty">Карта гостя</a>
+        <a href="#booking">Бронирование</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
+      </div>
+      <div class="footer-copy"><p>ул. Ленина 55 · 08:00–21:00</p><p>© 2026 MOKO Coffee &amp; Bakery</p></div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="detailModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button class="icon-close modal-close" id="modalCloseBtn" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="modal-media"><img id="modalImage" src="" alt=""><span class="badge-pill" id="modalBadge"></span></div>
+      <div class="modal-body">
+        <p class="eyebrow" id="modalOrigin"></p>
+        <h2 id="modalTitle"></h2>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-meta"><span id="modalVolume"></span><span id="modalPrep"></span><span id="modalRating"></span></div>
+        <div class="notes-list" id="modalNotes"></div>
+        <div class="taste-bars" id="modalBars"></div>
+        <p class="modal-comp"><strong>Состав:</strong> <span id="modalComp"></span></p>
+        <div class="modal-footer"><span class="price-serif price-lg" id="modalPrice"></span><button class="btn btn-primary" id="modalAddBtn" type="button">Добавить в заказ</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="cartBackdrop" aria-hidden="true"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Корзина">
+    <div class="drawer-head">
+      <div><p class="eyebrow">Ваш заказ</p><h2>Корзина</h2></div>
+      <button class="icon-close" id="cartCloseBtn" type="button" aria-label="Закрыть корзину"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="drawer-items" id="cartItems"></div>
+    <div class="drawer-foot">
+      <div class="drawer-total"><span>Итого</span><strong class="price-serif" id="cartTotal">0 сом</strong></div>
+      <button class="btn btn-primary btn-full" id="checkoutBtn" type="button">Оформить самовывоз</button>
+      <button class="btn btn-outline btn-full btn-sm" id="clearCartBtn" type="button">Очистить корзину</button>
+    </div>
+  </aside>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+</body>
+</html>
